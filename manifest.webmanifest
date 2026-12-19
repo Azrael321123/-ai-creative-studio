@@ -1,0 +1,14 @@
+
+{
+  "name": "AI Creative Studio",
+  "short_name": "AI Studio",
+  "description": "AI მუსიკისა და ადამიანის შემოქმედებითი სტუდია",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090914",
+  "theme_color": "#090914",
+  "lang": "ka",
+  "icons": []
+}
