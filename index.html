@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>AI Creative Studio</title>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>AI Creative Studio</h1>
+      <p>შენი კრეატიული სამყარო</p>
+    </div>
+  </div>
+  <span>V 1.0</span>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="welcome">
+    <span class="tag">ARTIFICIAL INTELLIGENCE</span>
+    <h2>შექმენი შენი<br><span>წარმოსახვითი სამყარო</span></h2>
+    <p>მუსიკა, ადამიანები და ვიდეოები — ყველაფერი ერთ სივრცეში.</p>
+  </div>
+
+  <h3>აირჩიე სტუდია</h3>
+
+  <div class="studio-card music" onclick="showPage('music')">
+    <div class="card-icon">♫</div>
+    <div>
+      <h2>AI Music Studio</h2>
+      <p>შექმენი მუსიკა ტექსტიდან ან სტილის აღწერიდან.</p>
+      <span>სტუდიის გახსნა →</span>
+    </div>
+  </div>
+
+  <div class="studio-card human" onclick="showPage('human')">
+    <div class="card-icon">◉</div>
+    <div>
+      <h2>AI Human Studio</h2>
+      <p>შექმენი ადამიანი ტექსტიდან ან ფოტოს დახმარებით.</p>
+      <span>სტუდიის გახსნა →</span>
+    </div>
+  </div>
+</section>
+
+<section id="music" class="page">
+  <button class="back" onclick="showPage('home')">← მთავარი</button>
+  <h2>♫ AI Music Studio</h2>
+  <p>შექმენი საკუთარი მუსიკა</p>
+
+  <label>შექმნის მეთოდი</label>
+  <select id="musicMode">
+    <option value="text">სიმღერის ტექსტიდან</option>
+    <option value="style">მუსიკის სტილის აღწერიდან</option>
+    <option value="audio">არსებული აუდიოდან</option>
+  </select>
+
+  <div id="lyricsArea">
+    <label>სიმღერის ტექსტი</label>
+    <textarea id="lyrics" placeholder="ჩაწერე ტექსტი..."></textarea>
+  </div>
+
+  <div id="styleArea" class="hidden">
+    <label>მუსიკის სტილი</label>
+    <textarea id="style" placeholder="მაგ: ქართული ხალხური, პოპი, როკი..."></textarea>
+  </div>
+
+  <label>ვოკალი</label>
+  <select id="voice">
+    <option>ქალის ვოკალი</option>
+    <option>კაცის ვოკალი</option>
+    <option>დუეტი</option>
+    <option>ინსტრუმენტული</option>
+  </select>
+
+  <label>აუდიო ფაილი</label>
+  <input type="file" id="audioFile" accept="audio/*">
+
+  <button class="primary" onclick="prepareMusic()">მუსიკის შექმნა</button>
+  <p id="musicStatus"></p>
+</section>
+
+<section id="human" class="page">
+  <button class="back" onclick="showPage('home')">← მთავარი</button>
+  <h2>◉ AI Human Studio</h2>
+  <p>შექმენი ან გააცოცხლე ადამიანი</p>
+
+  <label>შექმნის მეთოდი</label>
+  <select id="humanMode">
+    <option>ტექსტიდან ადამიანის შექმნა</option>
+    <option>ფოტოდან ადამიანის შექმნა</option>
+    <option>ფოტოდან ვიდეო</option>
+    <option>მოლაპარაკე ადამიანი</option>
+  </select>
+
+  <label>აღწერა ან ტექსტი</label>
+  <textarea id="humanPrompt" placeholder="აღწერე ადამიანი..."></textarea>
+
+  <label>ფოტოს ატვირთვა</label>
+  <input type="file" id="humanFile" accept="image/*">
+  <div id="photoPreview" class="preview">ფოტოს ნახვა</div>
+
+  <button class="primary" onclick="prepareHuman()">შექმნა</button>
+  <p id="humanStatus"></p>
+</section>
+
+<section id="settings" class="page">
+  <h2>პარამეტრები</h2>
+  <p>AI Creative Studio — ვერსია 1.0</p>
+  <p>ენა: ქართული</p>
+</section>
+</main>
+
+<nav class="bottom">
+  <button onclick="showPage('home')">⌂<br>მთავარი</button>
+  <button onclick="showPage('music')">♫<br>მუსიკა</button>
+  <button onclick="showPage('human')">◉<br>ადამიანი</button>
+  <button onclick="showPage('settings')">⚙<br>პარამეტრები</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
